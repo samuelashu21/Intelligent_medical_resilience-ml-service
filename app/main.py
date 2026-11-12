@@ -1,0 +1,83 @@
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+from app.core.config import settings
+from app.core.logging import configure_logging
+
+from app.api.routes import (
+    health,
+    forecasting,
+    stockout,
+    anomaly,
+    models,
+)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+
+    configure_logging()
+
+    settings.artifact_path.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    settings.metadata_path.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    yield
+
+
+app = FastAPI(
+    title=settings.app_name,
+    description=(
+        "AI and machine learning services for "
+        "medicine supply-chain resilience."
+    ),
+    version=settings.app_version,
+    lifespan=lifespan,
+    docs_url="/docs" if settings.debug else None,
+    redoc_url="/redoc" if settings.debug else None,
+)
+
+
+app.include_router(
+    health.router,
+)
+
+app.include_router(
+    forecasting.router,
+    prefix=settings.ml_api_prefix,
+)
+
+app.include_router(
+    stockout.router,
+    prefix=settings.ml_api_prefix,
+)
+
+app.include_router(
+    anomaly.router,
+    prefix=settings.ml_api_prefix,
+)
+
+app.include_router(
+    models.router,
+    prefix=settings.ml_api_prefix,
+)
+
+
+@app.get("/")
+def root():
+
+    return {
+        "service": settings.app_name,
+        "version": settings.app_version,
+        "status": "running",
+        "documentation": (
+            "/docs" if settings.debug else None
+        ),
+    }
