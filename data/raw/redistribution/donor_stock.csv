@@ -1,0 +1,4 @@
+facility_id,medicine_id,organization_id,daily_demand,minimum_stock,safety_stock,batch_id,quantity_on_hand,quantity_reserved,expiry_days,transit_days,approved,quarantined,recalled
+FAC001,MED001,ORG001,5,100,100,BATCH001,800,50,300,2,true,false,false
+FAC002,MED001,ORG001,4,80,100,BATCH002,600,50,240,2,true,false,false
+FAC003,MED001,ORG001,6,100,120,BATCH003,100,20,180,2,true,false,false

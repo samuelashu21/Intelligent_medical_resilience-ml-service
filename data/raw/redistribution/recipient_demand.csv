@@ -1,0 +1,4 @@
+facility_id,medicine_id,organization_id,quantity_on_hand,quantity_reserved,incoming_confirmed_quantity,daily_demand,target_coverage_days,risk_score,stockout_probability_7d,criticality_score,is_essential_medicine,anomaly_detected
+FAC004,MED001,ORG001,30,5,0,8,60,95,0.90,95,true,false
+FAC005,MED001,ORG001,80,10,0,7,60,75,0.65,90,true,false
+FAC006,MED001,ORG001,300,10,0,5,60,35,0.15,70,true,false

@@ -1,0 +1,10 @@
+donor_facility_id,recipient_facility_id,distance_km,estimated_transit_days,transport_cost,route_available,vehicle_capacity
+FAC001,FAC004,15,1,100,true,300
+FAC002,FAC004,25,2,150,true,300
+FAC001,FAC005,20,1,120,true,300
+FAC002,FAC005,10,1,80,true,300
+FAC001,FAC006,35,2,200,true,300
+FAC002,FAC006,30,2,180,true,300
+FAC003,FAC004,12,1,90,true,300
+FAC003,FAC005,18,1,110,true,300
+FAC003,FAC006,22,1,130,true,300
