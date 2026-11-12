@@ -1,0 +1,4 @@
+daily_consumption,quantity_on_hand,lead_time_days,stockout_days
+5,200,14,0
+8,150,20,1
+4,300,12,0

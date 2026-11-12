@@ -18,6 +18,10 @@ from app.risk.router import router as risk_router
 from app.redistribution.router import (
     router as redistribution_router,
 )
+from app.monitoring.router import (
+    router as monitoring_router,
+)
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -83,6 +87,7 @@ app.include_router(
 
 app.include_router(risk_router)
 app.include_router(redistribution_router)
+app.include_router(monitoring_router)
 
 @app.get("/")
 def root():
