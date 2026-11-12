@@ -12,7 +12,7 @@ from app.api.routes import (
     anomaly,
     models,
 )
-
+from app.stockout.router import router as stockout_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -67,6 +67,10 @@ app.include_router(
 app.include_router(
     models.router,
     prefix=settings.ml_api_prefix,
+)
+
+app.include_router(
+    stockout_router,
 )
 
 
